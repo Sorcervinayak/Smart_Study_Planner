@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Planner - Academic Task Manager</title>
+    <link rel="stylesheet" href="index.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-graduation-cap"></i> Study Planner</h1>
+            <p>Organize your academic tasks and boost productivity</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="stats-card">
+                    <h3>Study Overview</h3>
+                    <div class="stat-item">
+                        <span>Total Tasks:</span>
+                        <span id="totalTasks">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Completed:</span>
+                        <span id="completedTasks">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Pending:</span>
+                        <span id="pendingTasks">0</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+
+                <div class="reminders">
+                    <h3>Upcoming Deadlines</h3>
+                    <div id="upcomingReminders"></div>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="content">
+                <!-- Task Form -->
+                <section class="task-form-section">
+                    <h2>Add New Study Task</h2>
+                    <form id="taskForm" class="task-form">
+                        <div class="form-group">
+                            <input type="text" id="taskTitle" placeholder="Task title (e.g., Math Homework)" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="taskDescription" placeholder="Task description..."></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="subject">Subject:</label>
+                                <select id="subject" required>
+                                    <option value="">Select Subject</option>
+                                    <option value="math">Mathematics</option>
+                                    <option value="science">Science</option>
+                                    <option value="english">English</option>
+                                    <option value="hindi">Hindi</option>
+                                    <option value="history">History</option>
+                                    <option value="civics">Civics</option>
+                                    <option value="economics">Economics</option>
+                                    <option value="programming">Programming</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="priority">Priority:</label>
+                                <select id="priority" required>
+                                    <option value="low">Low</option>
+                                    <option value="medium" selected>Medium</option>
+                                    <option value="high">High</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="dueDate">Due Date:</label>
+                                <input type="datetime-local" id="dueDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="estimatedTime">Est. Time (hours):</label>
+                                <input type="number" id="estimatedTime" min="0.5" step="0.5" value="1" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-plus"></i> Add Task
+                        </button>
+                    </form>
+                </section>
+
+                <!-- Filters -->
+                <section class="filters">
+                    <div class="filter-group">
+                        <button class="filter-btn active" data-filter="all">All Tasks</button>
+                        <button class="filter-btn" data-filter="pending">Pending</button>
+                        <button class="filter-btn" data-filter="completed">Completed</button>
+                    </div>
+                    <div class="filter-group">
+                        <select id="subjectFilter">
+                            <option value="all">All Subjects</option>
+                        </select>
+                        <select id="priorityFilter">
+                            <option value="all">All Priorities</option>
+                            <option value="high">High Priority</option>
+                            <option value="medium">Medium Priority</option>
+                            <option value="low">Low Priority</option>
+                        </select>
+                    </div>
+                </section>
+
+                <!-- Task List -->
+                <section class="task-list-section">
+                    <h2>Your Study Tasks</h2>
+                    <div id="taskList" class="task-list"></div>
+                </section>
+
+                <!-- Timeline View -->
+                <section class="timeline-section">
+                    <h2>Study Timeline</h2>
+                    <div id="timeline" class="timeline"></div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Edit Task Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Edit Task</h3>
+            <form id="editTaskForm">
+                <input type="hidden" id="editTaskId">
+                <div class="form-group">
+                    <input type="text" id="editTaskTitle" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="editTaskDescription"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Subject:</label>
+                        <select id="editSubject" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Priority:</label>
+                        <select id="editPriority" required></select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Due Date:</label>
+                        <input type="datetime-local" id="editDueDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Est. Time:</label>
+                        <input type="number" id="editEstimatedTime" min="0.5" step="0.5" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
